@@ -1,0 +1,47 @@
+---
+title: "An Analysis of Monster Types"
+author: "Rucheer Erra"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+# Intro
+
+In this project, I plan to analyze all the different types of monsters in the DND 5.5e to how it affects their characteristics.
+
+Before looking at each monster type, I will attempt to predict the general outline of each creature type based on appearance and context. The analysis will be broken down into several sections, analyzing different stats. The sections are CR, size, alignment, combat Stats, ability scores, saving throws, skills, damage affinities, senses and languages.
+
+After analyzing all the unique monster types, I will summarize the average of each monster type and how to generally deal with them as a player.
+
+## Pre-Processing
+
+```{r}
+#| label: pre-processing
+#| echo: true
+
+library(tidyverse)
+
+monsters <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-05-27/monsters.csv")
+
+monsters <- monsters |>
+  mutate(
+    type_grouped = case_when(
+      type == "Swarm of Tiny Beasts" ~ "Beast",
+      type == "Swarm of Tiny Undead" ~ "Undead",
+      .default = type
+    )
+  )
+```
+
+The data-set above contains `r n_distinct(monsters$type_grouped)` unique monster types along with 24 important categories that need to be looked at.
+
+# Analysis
+
+## Aberration
