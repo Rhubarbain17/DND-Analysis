@@ -14,7 +14,7 @@ execute:
 
 # Intro
 
-In this project, I plan to analyze all the different types of monsters in the DND 5.5e to how it affects their characteristics.
+In this project, I plan to analyze all the different types of monsters in the DND 5.5e SRD 5.2.1 to how it affects their characteristics. This will not be fully accurate to the full DND 5.5e game, however we can still identify trends in the data that might be present in the full game.
 
 Before looking at each monster type, I will attempt to predict the general outline of each creature type based on appearance and context. The analysis will be broken down into several sections, analyzing different stats. The sections are CR, size, alignment, combat Stats, ability scores, saving throws, skills, damage affinities, senses and languages.
 
@@ -38,10 +38,72 @@ monsters <- monsters |>
       .default = type
     )
   )
+
+monstersdf <- monsters[ -c(2, 5:6, 10, 12:13,30, 33) ]
 ```
 
-The data-set above contains `r n_distinct(monsters$type_grouped)` unique monster types along with 24 important categories that need to be looked at.
+The data-set above contains `r n_distinct(monstersdf$type_grouped)` unique monster types along with `r ncol(monstersdf)` stats.
+
+```{r}
+aberration <- subset(monstersdf, type_grouped == "Aberration")
+
+beast <- subset(monstersdf, type_grouped == "Beast")
+
+celestial <- subset(monstersdf, type_grouped == "Celestial")
+
+construct <- subset(monstersdf, type_grouped == "Construct")
+
+dragon <- subset(monstersdf, type_grouped == "Dragon")
+
+elemental <- subset(monstersdf, type_grouped == "Elemental")
+
+fey <- subset(monstersdf, type_grouped == "Fey")
+
+fiend <- subset(monstersdf, type_grouped == "Fiend")
+
+giant <- subset(monstersdf, type_grouped == "Giant")
+
+humanoid <- subset(monstersdf, type_grouped == "Humanoid")
+
+monstrosity <- subset(monstersdf, type_grouped == "Monstrosity")
+
+ooze <- subset(monstersdf, type_grouped == "Ooze")
+
+plant <- subset(monstersdf, type_grouped == "Plant")
+
+undead <- subset(monstersdf, type_grouped == "Undead")
+```
+
+The data-set above contains each monster type grouped together.
 
 # Analysis
 
 ## Aberration
+
+### Prediction
+
+The Aberration category of monsters consists of alien otherworldly creatures ranging from Mindflayers to Beholders. Given the otherworldly nature of the creatures, I suspect that they will generally have a high CR even with a varying size. This should naturally lead to a high value in HP, Initiative and AC as well.
+
+The alignment of the aberrations should be generally evil, given their otherworldly nature and the nature of otherworldly monsters in fantasy media in general.
+
+The ability scores should favor the mental scores given many creatures such as Aboleths and Mindflayers are known as highly intelligent monsters, with mainly psonic abilities. This isn't to say their physical stats should be weak given their powerful nature but instead they should favor 'brains over brawn'. This trend should likely follow their saving throws as well.
+
+Aberrations should have many resistances to standard damage types like slashing given their otherworldly nature, as well as psychic given their psonic abilities. They shouldn't have many immunities or vulnerabilities however seeing as in media aliens are not known for a particular weakness.
+
+The senses of aberrations should be varied given their bizarre nature meaning they could range from dark-vision to tremor-sense. The languages and skills of aberrations should also be varied however have intelligence and Deep Speech respectively, given their intelligent alien nature.
+
+### CR
+
+```{r}
+boxplot(aberration$cr,
+main = "Aberration CR",
+xlab = "CR",
+col = "black",
+border = "purple",
+horizontal = TRUE
+)
+```
+
+As seen in the box-plot above, Aberrations have a mean CR of `r round(mean(aberration$cr))`. This is pretty high however would be higher if we included all monsters given many of them are not included in the data. The only outlier, the Aboleth, is a relatively powerful monster compared to the rest of the monsters in the reference sheet.
+
+### Size
