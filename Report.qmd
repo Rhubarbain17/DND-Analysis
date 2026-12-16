@@ -96,14 +96,49 @@ The senses of aberrations should be varied given their bizarre nature meaning th
 
 ```{r}
 boxplot(aberration$cr,
-main = "Aberration CR",
+main = "CR of Aberrations",
 xlab = "CR",
-col = "black",
-border = "purple",
+col = adjustcolor("steelblue", alpha.f = 0.4),
+border = "steelblue4",
 horizontal = TRUE
 )
+
+stripchart(aberration$cr, pch = 19, col = "black", add = TRUE)
 ```
 
 As seen in the box-plot above, Aberrations have a mean CR of `r round(mean(aberration$cr))`. This is pretty high however would be higher if we included all monsters given many of them are not included in the data. The only outlier, the Aboleth, is a relatively powerful monster compared to the rest of the monsters in the reference sheet.
 
 ### Size
+
+```{r}
+aberration |>
+  count(size, .drop = FALSE) |>
+  ggplot(aes(size, n)) +
+  geom_col(fill = "steelblue4") +
+  labs(title = "Aberrations by size", x = "Size", y = "Number of Aberrations") +
+  theme_minimal()
+```
+
+In the count above, all Aberrations fall into a similar size-pool. This was predicted however I suspected there would be more huge or gargantuan creatures. However I believe that many of them would be present in the full rules of the game.
+
+### Alignment
+
+```{r}
+aberration |>
+  mutate(alignment = if_else(alignment == "Neutral", "Neutral Neutral", alignment)) |>
+  separate(alignment, into = c("law", "moral"), sep = " ") |>
+  count(law, moral) |>
+  complete(law, moral, fill = list(n = 0)) |>
+  mutate(
+    law = factor(law, levels = c("Lawful", "Neutral", "Chaotic")),
+    moral = factor(moral, levels = c("Good", "Neutral", "Evil"))
+  ) |>
+  ggplot(aes(x = law, y = moral, fill = n)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = n)) +
+  labs(title = "Alignment of Aberrations", x = NULL, y = NULL, fill = "Aberrations")
+```
+
+There are 0 good creatures in the aberration type, which is expected given the otherworldly evil nature of aberrations. Moreover, there are 2 unaligned creatures which is expected given the instinctive morality of the unintelligent aberrations.
+
+### Vitals
