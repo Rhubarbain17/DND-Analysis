@@ -103,7 +103,11 @@ border = "steelblue4",
 horizontal = TRUE
 )
 
-stripchart(aberration$cr, pch = 19, col = "black", add = TRUE)
+stripchart(aberration$cr,
+pch = 19, 
+col = "black", 
+method = "stack",
+add = TRUE)
 ```
 
 As seen in the box-plot above, Aberrations have a mean CR of `r round(mean(aberration$cr))`. This is pretty high however would be higher if we included all monsters given many of them are not included in the data. The only outlier, the Aboleth, is a relatively powerful monster compared to the rest of the monsters in the reference sheet.
@@ -142,3 +146,49 @@ aberration |>
 There are 0 good creatures in the aberration type, which is expected given the otherworldly evil nature of aberrations. Moreover, there are 2 unaligned creatures which is expected given the instinctive morality of the unintelligent aberrations.
 
 ### Vitals
+
+```{r}
+boxplot(aberration$ac,
+main = "AC of Aberrations",
+xlab = "AC",
+col = adjustcolor("steelblue", alpha.f = 0.4),
+border = "steelblue4",
+horizontal = TRUE,
+yaxt = "n",
+ylim = c(9, 20)
+)
+
+stripchart(aberration$ac, 
+pch = 19, 
+col = "black",
+method = "stack",
+add = TRUE)
+
+boxplot(aberration$initiative,
+main = "Initiative of Aberrations",
+xlab = "Initiative",
+col = adjustcolor("steelblue", alpha.f = 0.4),
+border = "steelblue4",
+horizontal = TRUE
+)
+
+stripchart(aberration$initiative, 
+pch = 19, 
+col = "black", 
+method = "stack",
+add = TRUE)
+
+boxplot(aberration$hp_number,
+main = "HP of Aberrations",
+xlab = "HP",
+col = adjustcolor("steelblue", alpha.f = 0.4),
+border = "steelblue4",
+horizontal = TRUE
+)
+
+stripchart(aberration$hp_number, 
+pch = 19, 
+col = "black", 
+method = "stack",
+add = TRUE)
+```
