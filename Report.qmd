@@ -100,12 +100,17 @@ main = "CR of Aberrations",
 xlab = "CR",
 col = adjustcolor("steelblue", alpha.f = 0.4),
 border = "steelblue4",
-horizontal = TRUE
+horizontal = TRUE,
+ylim = c(0, 10),
+xaxt = "n"
 )
 
-stripchart(aberration$cr,
+axis(side = 1, at = seq(0, 10, by = 1), las = 1)
+abline(v = seq(0, 10, by = 1), col = "lightgray", lty = "dotted")
+
+stripchart(aberration$cr, 
 pch = 19, 
-col = "black", 
+col = "black",
 method = "stack",
 add = TRUE)
 ```
@@ -154,9 +159,12 @@ xlab = "AC",
 col = adjustcolor("steelblue", alpha.f = 0.4),
 border = "steelblue4",
 horizontal = TRUE,
-yaxt = "n",
-ylim = c(9, 20)
+ylim = c(0, 20),
+xaxt = "n"
 )
+
+axis(side = 1, at = seq(0, 20, by = 2), las = 1)
+abline(v = seq(0, 20, by = 1), col = "lightgray", lty = "dotted")
 
 stripchart(aberration$ac, 
 pch = 19, 
@@ -169,8 +177,13 @@ main = "Initiative of Aberrations",
 xlab = "Initiative",
 col = adjustcolor("steelblue", alpha.f = 0.4),
 border = "steelblue4",
-horizontal = TRUE
+horizontal = TRUE,
+ylim = c(-5, 10),
+xaxt = "n"
 )
+
+axis(side = 1, at = seq(-5, 10, by = 3), las = 1)
+abline(v = seq(-5, 10, by = 1), col = "lightgray", lty = "dotted")
 
 stripchart(aberration$initiative, 
 pch = 19, 
@@ -183,12 +196,18 @@ main = "HP of Aberrations",
 xlab = "HP",
 col = adjustcolor("steelblue", alpha.f = 0.4),
 border = "steelblue4",
-horizontal = TRUE
+horizontal = TRUE,
+ylim = c(0, 150),
+xaxt = "n"
 )
+
+axis(side = 1, at = seq(0, 150, by = 25), las = 1)
+abline(v = seq(0, 150, by = 5), col = "lightgray", lty = "dotted")
 
 stripchart(aberration$hp_number, 
 pch = 19, 
 col = "black", 
 method = "stack",
-add = TRUE)
+add = TRUE
+)
 ```
